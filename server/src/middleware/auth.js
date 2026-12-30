@@ -18,6 +18,20 @@ export async function requireAuth(req, res, next) {
   }
 }
 
+// Like requireAuth, but lets logged-out visitors through (req.user stays empty)
+export async function optionalAuth(req, res, next) {
+  try {
+    const token = req.cookies?.token;
+    if (token) {
+      const payload = jwt.verify(token, process.env.JWT_SECRET);
+      req.user = await User.findById(payload.id);
+    }
+  } catch {
+    // invalid or expired cookie: treat as logged out
+  }
+  next();
+}
+
 // Usage: requireAuth, requireRole('organizer')
 export const requireRole = (...roles) => (req, res, next) => {
   if (!roles.includes(req.user.role)) {
