@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* Heading font (loaded from Google Fonts in index.html) */
+@theme {
+  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+}
+
+/* Headings use the theme's main colour instead of near-black text */
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+}
+
+/* attendee theme */
+@plugin "daisyui/theme" {
+  name: "attendee";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #FCF7F4;
+  --color-base-200: #F0DFE4;
+  --color-base-300: #E3C9D1;
+  --color-base-content: #4A2631;
+  --color-primary: #80364A;
+  --color-primary-content: #FCF7F4;
+  --color-secondary: #622537;
+  --color-secondary-content: #FCF7F4;
+  --color-accent: #B77B89;
+  --color-accent-content: #3B1A24;
+  --color-neutral: #622537;
+  --color-neutral-content: #FCF7F4;
+  --color-info: #3A6EA5;
+  --color-info-content: #FFFFFF;
+  --color-success: #2F7D4F;
+  --color-success-content: #FFFFFF;
+  --color-warning: #E0A526;
+  --color-warning-content: #3B2A05;
+  --color-error: #C0392B;
+  --color-error-content: #FFFFFF;
+  --radius-selector: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* organizer theme */
+@plugin "daisyui/theme" {
+  name: "organizer";
+  color-scheme: light;
+  --color-base-100: #F5F8F1;
+  --color-base-200: #E1EBDF;
+  --color-base-300: #CBDCCB;
+  --color-base-content: #2B4033;
+  --color-primary: #315440;
+  --color-primary-content: #F5F8F1;
+  --color-secondary: #23402F;
+  --color-secondary-content: #F5F8F1;
+  --color-accent: #71947B;
+  --color-accent-content: #10200F;
+  --color-neutral: #23402F;
+  --color-neutral-content: #F5F8F1;
+  --color-info: #3A6EA5;
+  --color-info-content: #FFFFFF;
+  --color-success: #2F7D4F;
+  --color-success-content: #FFFFFF;
+  --color-warning: #E0A526;
+  --color-warning-content: #3B2A05;
+  --color-error: #C0392B;
+  --color-error-content: #FFFFFF;
+  --radius-selector: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* gate theme */
+@plugin "daisyui/theme" {
+  name: "gate";
+  color-scheme: light;
+  --color-base-100: #F7FAF1;
+  --color-base-200: #E7EFDC;
+  --color-base-300: #D2DFC2;
+  --color-base-content: #34452A;
+  --color-primary: #48613A;
+  --color-primary-content: #F7FAF1;
+  --color-secondary: #627D50;
+  --color-secondary-content: #F7FAF1;
+  --color-accent: #A3B88C;
+  --color-accent-content: #243019;
+  --color-neutral: #48613A;
+  --color-neutral-content: #F7FAF1;
+  --color-info: #3A6EA5;
+  --color-info-content: #FFFFFF;
+  --color-success: #2F7D4F;
+  --color-success-content: #FFFFFF;
+  --color-warning: #E0A526;
+  --color-warning-content: #3B2A05;
+  --color-error: #C0392B;
+  --color-error-content: #FFFFFF;
+  --radius-selector: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
