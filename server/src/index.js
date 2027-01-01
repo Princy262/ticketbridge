@@ -6,6 +6,8 @@ import mongoose from 'mongoose';
 import { redis } from './config/redis.js';
 import authRoutes from './routes/authRoutes.js';
 import eventRoutes from './routes/eventRoutes.js';
+import orderRoutes from './routes/orderRoutes.js';
+import './workers/expiryWorker.js'; // starts the worker that frees expired holds
 
 const app = express();
 
@@ -28,12 +30,17 @@ app.get('/health', async (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
+app.use('/api/orders', orderRoutes);
 
 // Unknown route
 app.use((req, res) => res.status(404).json({ message: 'Not found' }));
 
 // Any error thrown in a route ends up here
 app.use((err, req, res, next) => {
+  if (err.status) {
+    // A planned error from AppError, e.g. "seat just taken"
+    return res.status(err.status).json({ message: err.message, ...(err.data ?? {}) });
+  }
   console.error(err);
   res.status(500).json({ message: 'Something went wrong' });
 });

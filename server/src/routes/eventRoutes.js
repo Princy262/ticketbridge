@@ -13,6 +13,7 @@ import {
   unpublishEvent,
   deleteEvent,
 } from '../controllers/eventController.js';
+import { seatMap } from '../controllers/bookingController.js';
 
 const router = Router();
 const organizerOnly = [requireAuth, requireRole('organizer')];
@@ -21,6 +22,7 @@ const organizerOnly = [requireAuth, requireRole('organizer')];
 router.get('/', listEvents);
 router.get('/meta/filters', filterOptions);
 router.get('/mine', ...organizerOnly, myEvents);
+router.get('/:id/seats', optionalAuth, seatMap);
 router.get('/:id', optionalAuth, getEvent);
 
 // Organizer only

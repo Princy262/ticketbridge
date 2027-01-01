@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { z } from 'zod';
 import Event, { CATEGORIES } from '../models/Event.js';
 import Seat from '../models/Seat.js';
+import Order from '../models/Order.js';
 import { buildLayout } from '../services/seatGenerator.js';
 
 /* ---------- Validation ---------- */
@@ -202,12 +203,17 @@ export async function publishEvent(req, res, next) {
   }
 }
 
-// POST /api/events/:id/unpublish  (later we will block this once tickets are sold)
+// POST /api/events/:id/unpublish  (blocked while seats are held or sold)
 export async function unpublishEvent(req, res, next) {
   try {
     const event = await findOwnEvent(req);
     if (!event) return notFound(res);
     if (event.status !== 'published') return res.status(409).json({ message: 'Event is not published' });
+
+    const inUse = await Order.exists({ event: event._id, status: { $in: ['PENDING_PAYMENT', 'PAID'] } });
+    if (inUse) {
+      return res.status(409).json({ message: 'Some seats are held or sold for this event, so it cannot be unpublished' });
+    }
 
     event.status = 'draft';
     await event.save();
