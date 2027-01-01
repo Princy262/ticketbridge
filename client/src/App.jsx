@@ -1,10 +1,14 @@
 import { Routes, Route, Link, Outlet } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
+import OrganizerLayout from './components/OrganizerLayout';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
-import { MyBookings, OrganizerDashboard, GateScanner } from './pages/Placeholders';
+import EventDetail from './pages/EventDetail';
+import MyEvents from './pages/organizer/MyEvents';
+import EventForm from './pages/organizer/EventForm';
+import { MyBookings, GateScanner } from './pages/Placeholders';
 
 // Pages inside this layout get the navbar. Login and sign-up have their own full-screen layout.
 function MainLayout() {
@@ -29,14 +33,22 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
+      {/* Organizer area: green sidebar layout */}
+      <Route element={<ProtectedRoute roles={['organizer']} />}>
+        <Route element={<OrganizerLayout />}>
+          <Route path="/organizer" element={<MyEvents />} />
+          <Route path="/organizer/events/new" element={<EventForm key="new" />} />
+          <Route path="/organizer/events/:id/edit" element={<EventForm key="edit" />} />
+        </Route>
+      </Route>
+
+      {/* Everything else: navbar layout */}
       <Route element={<MainLayout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/events/:id" element={<EventDetail />} />
 
         <Route element={<ProtectedRoute roles={['attendee']} />}>
           <Route path="/bookings" element={<MyBookings />} />
-        </Route>
-        <Route element={<ProtectedRoute roles={['organizer']} />}>
-          <Route path="/organizer" element={<OrganizerDashboard />} />
         </Route>
         <Route element={<ProtectedRoute roles={['gate_staff']} />}>
           <Route path="/gate" element={<GateScanner />} />
