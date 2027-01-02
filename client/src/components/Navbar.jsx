@@ -48,8 +48,8 @@ export default function Navbar() {
         <div className="flex items-center gap-8">
           <Link to={user ? homeForRole[user.role] : '/'}>
             {/* The logo file has empty space around it, so it is drawn bigger than it looks.
-                If you trim the empty edges of the PNG, change "h-20 -my-3" to "h-12". */}
-            <img src="/TicketBridge-Logo.png" alt="TicketBridge" className="-my-3 h-20 w-auto" />
+                If you trim the empty edges of the PNG, change "sm:h-20 sm:-my-3" to "sm:h-12". */}
+            <img src="/TicketBridge-Logo.png" alt="TicketBridge" className="h-11 w-auto sm:-my-3 sm:h-20" />
           </Link>
           <NavItems items={items} className="hidden md:flex" />
         </div>

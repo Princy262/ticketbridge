@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import http from 'http';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -7,9 +8,12 @@ import { redis } from './config/redis.js';
 import authRoutes from './routes/authRoutes.js';
 import eventRoutes from './routes/eventRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
+import { initSocket } from './realtime/socket.js';
 import './workers/expiryWorker.js'; // starts the worker that frees expired holds
 
 const app = express();
+const server = http.createServer(app); // Socket.io shares this server with Express
+initSocket(server);
 
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 app.use(express.json());
@@ -51,7 +55,7 @@ async function start() {
   if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET is missing in .env');
   await mongoose.connect(process.env.MONGO_URI);
   console.log('MongoDB connected');
-  app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+  server.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
 }
 
 start().catch((err) => {

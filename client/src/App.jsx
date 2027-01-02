@@ -6,6 +6,8 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import EventDetail from './pages/EventDetail';
+import SeatSelection from './pages/SeatSelection';
+import Checkout from './pages/Checkout';
 import MyEvents from './pages/organizer/MyEvents';
 import EventForm from './pages/organizer/EventForm';
 import { MyBookings, GateScanner } from './pages/Placeholders';
@@ -46,9 +48,11 @@ export default function App() {
       <Route element={<MainLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/events/:id" element={<EventDetail />} />
+        <Route path="/events/:id/seats" element={<SeatSelection />} />
 
         <Route element={<ProtectedRoute roles={['attendee']} />}>
           <Route path="/bookings" element={<MyBookings />} />
+          <Route path="/checkout/:orderId" element={<Checkout />} />
         </Route>
         <Route element={<ProtectedRoute roles={['gate_staff']} />}>
           <Route path="/gate" element={<GateScanner />} />

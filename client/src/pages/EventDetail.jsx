@@ -34,7 +34,7 @@ export default function EventDetail() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-8">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-10">
       <Link to="/" className="link text-sm">&larr; All events</Link>
 
       {event.status !== 'published' && event.isOwner && (
@@ -67,8 +67,7 @@ export default function EventDetail() {
 
           <p className="text-3xl font-bold text-primary">From {formatPrice(event.minPricePaise)}</p>
 
-          <button className="btn btn-primary btn-lg" disabled>Book tickets</button>
-          <p className="text-sm opacity-70">Seat selection and booking arrive in the next update.</p>
+          <Link to={`/events/${event._id}/seats`} className="btn btn-primary btn-lg">Book tickets</Link>
         </div>
       </div>
 
